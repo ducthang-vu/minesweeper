@@ -66,7 +66,7 @@ public class Coordinates implements ICoordinates {
      * @throws  IllegalArgumentException if a coordinate is outside the range 1..9.
      */
     public Coordinates(String strCoordinates) {
-        String[] coordinates = strCoordinates.split(" ");
+        String[] coordinates = strCoordinates.trim().split("\\s+");
         y = Integer.parseInt(coordinates[0]) - offset;
         x = Integer.parseInt(coordinates[1]) - offset;
         if (y < 0 || y >= side || x < 0 || x >= side) {
