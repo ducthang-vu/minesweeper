@@ -114,15 +114,25 @@ public class Cell implements ICell {
      * {@inheritDoc}
      */
     @Override
-    public void setValue(CellValue value) {
-        if (this.value.getNext() != value && value != CellValue.MINE) {
-            String error = String.format("Cannot set cell value to %s from %s.", value, this.value);
-            throw new IllegalStateException(error);
+    public void incrementCount() {
+        if (isMine()) {
+            throw new IllegalStateException("Cannot increment the count of a mine.");
         }
-        if (value == CellValue.SAFE) {
-            throw new IllegalStateException("Cannot set cell value to SAFE.");
+        if (value == CellValue.EIGHT) {
+            throw new IllegalStateException("Cannot increment the count beyond EIGHT.");
         }
-        this.value = value;
+        value = value.getNext();
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void setMine() {
+        if (isMine()) {
+            throw new IllegalStateException("Cell is already a mine.");
+        }
+        value = CellValue.MINE;
     }
 
     @Override
