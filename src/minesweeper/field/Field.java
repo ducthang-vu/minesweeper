@@ -47,8 +47,14 @@ public class Field implements IField {
      * Sole constructor.
      *
      * @param   numberOfMines - number of mines for the field
+     * @throws  IllegalArgumentException if numberOfMines is not between 1 and the number of cells minus one (the
+     *          first explored cell is always kept without mines).
      */
     public Field(int numberOfMines) {
+        int maxMines = side * side - 1;
+        if (numberOfMines < 1 || numberOfMines > maxMines) {
+            throw new IllegalArgumentException("The number of mines must be between 1 and " + maxMines);
+        }
         this.numberOfMines = numberOfMines;
     }
 
@@ -129,13 +135,11 @@ public class Field implements IField {
 
     /**
      * {@inheritDoc}
+     *
+     * Marking does not place mines: they are placed on the first exploration only.
      */
     @Override
     public boolean toggleMarkedCell(ICoordinates coordinates) {
-        if (pristine) {
-            placeMines(coordinates);
-        }
-        pristine = false;
         for (ICell cell : cells) {
             if (cell.getCoordinates().equals(coordinates)) {
                 return cell.mark();
@@ -155,28 +159,29 @@ public class Field implements IField {
     }
 
     /**
-     * Explore given cell. If no adjacent cell is a mine, calls itself with each of these cell.
+     * Explore given cell. If the cell is safe (it is not a mine and no adjacent cell is a mine), calls itself with
+     * each of the adjacent cells.
      *
      * @param   coordinates - the coordinates (ICoordinates) of the cell to be explored
      * @param   first       - whether the cell to be explored was chosen by player, and not explored automatically.
      * @return  boolean - the result of first exploration: true if action is performed, false if the action is not
-     *          allowed, because cell already explored.
+     *          allowed, because cell already explored or marked.
      */
     private boolean exploreWithSurrounding(ICoordinates coordinates, boolean first) {
         List<Integer> toUpdate = Coordinates.getSurrounding(coordinates);
-        boolean noneIsMine = toUpdate.stream().allMatch(lineal -> cells[lineal].getValue() != CellValue.MINE);
         ICell currentCell = getCell(coordinates);
+        boolean isSafe = currentCell.getValue() == CellValue.SAFE;
         boolean result = false;
-        if (first || (!currentCell.isMine() && !currentCell.isExplored()) && !currentCell.isMarked()) {
+        if (!currentCell.isMarked() && (first || (!currentCell.isMine() && !currentCell.isExplored()))) {
             result = currentCell.explore();
-            if (noneIsMine) {
+            if (isSafe) {
                 toUpdate.forEach(lineal -> exploreWithSurrounding(new Coordinates(lineal), false));
             }
         }
         if (!first && currentCell.isMarked() && !currentCell.isMine()) {
             currentCell.mark();
             currentCell.explore();
-            if (noneIsMine) {
+            if (isSafe) {
                 toUpdate.forEach(lineal -> exploreWithSurrounding(new Coordinates(lineal), false));
             }
         }
@@ -191,6 +196,9 @@ public class Field implements IField {
      */
     @Override
     public boolean explore(ICoordinates coordinates) {
+        if (getCell(coordinates).isMarked()) {
+            return false;
+        }
         if (pristine) {
             placeMines(coordinates);
         }
@@ -203,11 +211,9 @@ public class Field implements IField {
      */
     @Override
     public FieldStatus getFieldStatus() {
-        // If all and only the real mine are marked by the player, he won
-        int markedTotal = Arrays.stream(cells).mapToInt(a -> a.getFaceValue() == CellFaceValue.MARKED ? 1 : 0).sum();
-        boolean allMinesMarked = Arrays.stream(indexOfMines).allMatch(x -> cells[x].isMarked());
-        if (markedTotal == numberOfMines && allMinesMarked) {
-            return FieldStatus.WIN;
+        // Mines are placed on the first exploration: until then the game continue
+        if (pristine) {
+            return FieldStatus.PENDING;
         }
 
         // If at least one discovered field is MINE, player lost
@@ -216,8 +222,31 @@ public class Field implements IField {
             return FieldStatus.LOSS;
         }
 
+        // If all and only the real mine are marked by the player, he won
+        int markedTotal = Arrays.stream(cells).mapToInt(a -> a.getFaceValue() == CellFaceValue.MARKED ? 1 : 0).sum();
+        boolean allMinesMarked = Arrays.stream(indexOfMines).allMatch(x -> cells[x].isMarked());
+        if (markedTotal == numberOfMines && allMinesMarked) {
+            return FieldStatus.WIN;
+        }
+
+        // If every cell without a mine is explored, player won
+        boolean allSafeExplored = Arrays.stream(cells).allMatch(cell -> cell.isMine() || cell.isExplored());
+        if (allSafeExplored) {
+            return FieldStatus.WIN;
+        }
+
         // the game continue
         return FieldStatus.PENDING;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void revealMines() {
+        for (int index : indexOfMines) {
+            cells[index].explore();
+        }
     }
 
 }

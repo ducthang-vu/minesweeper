@@ -63,11 +63,16 @@ public class Coordinates implements ICoordinates {
      * For example "8 3" shall be converted as (x = 2, y = 7).
      *
      * @param   strCoordinates - the string representing coordinates y and x value.
+     * @throws  IllegalArgumentException if a coordinate is outside the range 1..9.
      */
     public Coordinates(String strCoordinates) {
-        String[] coordinates = strCoordinates.split(" ");
+        String[] coordinates = strCoordinates.trim().split("\\s+");
         y = Integer.parseInt(coordinates[0]) - offset;
         x = Integer.parseInt(coordinates[1]) - offset;
+        if (y < 0 || y >= side || x < 0 || x >= side) {
+            throw new IllegalArgumentException(
+                    "Coordinates must be between " + offset + " and " + (side - 1 + offset) + ".");
+        }
     }
 
     /**
