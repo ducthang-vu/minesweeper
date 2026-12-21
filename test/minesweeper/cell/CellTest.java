@@ -78,6 +78,38 @@ class CellTest {
     }
 
     @Test
+    void revealShowsAMarkOnACellWithoutAMineAsWrong() {
+        cell.mark();
+        cell.reveal();
+
+        assertEquals(CellFaceValue.WRONG_MARK, cell.getFaceValue());
+        assertEquals("#", cell.toString());
+        assertFalse(cell.isExplored());
+    }
+
+    @Test
+    void revealShowsAMarkedMineAsAMine() {
+        cell.setMine();
+        cell.mark();
+        cell.reveal();
+
+        assertEquals(CellFaceValue.MINE, cell.getFaceValue());
+        assertTrue(cell.isExplored());
+    }
+
+    @Test
+    void revealLeavesOtherCellsAsTheyAre() {
+        cell.reveal();
+        assertEquals(CellFaceValue.BLANK, cell.getFaceValue());
+
+        Cell number = new Cell(new Coordinates(1));
+        number.incrementCount();
+        number.explore();
+        number.reveal();
+        assertEquals("1", number.toString());
+    }
+
+    @Test
     void incrementCountGoesFromSafeToEightThenRefuses() {
         for (int i = 0; i < 8; i++) {
             cell.incrementCount();

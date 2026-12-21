@@ -6,6 +6,7 @@ package minesweeper.cell;
 public class Cell implements ICell {
     private boolean explored = false;
     private boolean marked = false;
+    private boolean revealed = false;
     private CellValue value;
     private final ICoordinates coordinates;
 
@@ -49,7 +50,7 @@ public class Cell implements ICell {
         }
 
         if (marked) {
-            return CellFaceValue.MARKED;
+            return revealed ? CellFaceValue.WRONG_MARK : CellFaceValue.MARKED;
         }
 
         if (!explored) {
@@ -133,6 +134,18 @@ public class Cell implements ICell {
             throw new IllegalStateException("Cell is already a mine.");
         }
         value = CellValue.MINE;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void reveal() {
+        if (isMine()) {
+            explore();
+        } else {
+            revealed = true;
+        }
     }
 
     @Override

@@ -59,6 +59,12 @@ public interface ICell {
     boolean isMine();
 
     /**
+     * Reveals the cell at the end of a lost game: a mine is explored, so that it shows as a mine, and a mark on a cell
+     * without a mine shows as a wrong mark (CellFaceValue WRONG_MARK). Other cells are left as they are.
+     */
+    void reveal();
+
+    /**
      * Marks/unmarks the cell as potential mine.
      * <p>
      * Cannot mark an explored cell.

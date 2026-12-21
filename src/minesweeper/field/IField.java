@@ -34,7 +34,8 @@ public interface IField {
     boolean toggleMarkedCell(ICoordinates coordinates);
 
     /**
-     * Reveal all the mines of the field, so that each of them shows as a mine. Used when the game is lost.
+     * Reveal the field when the game is lost: every mine shows as a mine, and every mark on a cell without a mine
+     * shows as a wrong mark.
      */
     void revealMines();
 }

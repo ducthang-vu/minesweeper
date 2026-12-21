@@ -24,6 +24,7 @@ class CellFaceValueTest {
         assertFalse(CellFaceValue.BLANK.isNumber());
         assertFalse(CellFaceValue.EXPLORED.isNumber());
         assertFalse(CellFaceValue.MARKED.isNumber());
+        assertFalse(CellFaceValue.WRONG_MARK.isNumber());
         assertFalse(CellFaceValue.MINE.isNumber());
         assertTrue(CellFaceValue.FIVE.isNumber());
     }

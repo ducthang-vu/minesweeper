@@ -267,8 +267,8 @@ public class Field implements IField {
      */
     @Override
     public void revealMines() {
-        for (int index : indexOfMines) {
-            cells[index].explore();
+        for (ICell cell : cells) {
+            cell.reveal();
         }
     }
 
