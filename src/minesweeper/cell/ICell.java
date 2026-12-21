@@ -67,10 +67,17 @@ public interface ICell {
     boolean mark();
 
     /**
-     * Set cell CellValue.
+     * Adds one adjacent mine to the cell's count (SAFE becomes ONE, ONE becomes TWO, and so on up to EIGHT).
      *
-     * @param value - the value
+     * @throws  IllegalStateException if the cell is a mine, or its count is already EIGHT.
      */
-    void setValue(CellValue value);
+    void incrementCount();
+
+    /**
+     * Turns the cell into a mine.
+     *
+     * @throws  IllegalStateException if the cell is already a mine.
+     */
+    void setMine();
 
 }

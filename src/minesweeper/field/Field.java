@@ -68,8 +68,7 @@ public class Field implements IField {
     private void updateCellNumber(int number) {
         ICell cell = cells[number];
         if (!cell.isMine()) {
-            CellValue newValue = cell.getValue().getNext();
-            cell.setValue(newValue);
+            cell.incrementCount();
         }
     }
 
@@ -99,7 +98,7 @@ public class Field implements IField {
             for (Integer i : toUpdate) {
                 updateCellNumber(i);
             }
-            cells[index].setValue(CellValue.MINE);
+            cells[index].setMine();
         }
     }
 
