@@ -6,13 +6,8 @@ package minesweeper.game;
 public interface Command {
     /**
      * Execute command.
-     */
-    void execute();
-
-    /**
-     * Test whether command was executed correctly.
      *
-     * @return - boolean
+     * @return - true if the command was executed correctly, false otherwise.
      */
-    boolean isSuccess();
+    boolean execute();
 }

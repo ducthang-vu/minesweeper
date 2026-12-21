@@ -11,7 +11,6 @@ import java.util.Scanner;
 public class GameController implements Runnable {
 
     IField field;
-    IInvoker invoker = new CommandInvoker();
     Scanner scanner = new Scanner(System.in);
 
     private void makePlayerMove() {
@@ -44,9 +43,7 @@ public class GameController implements Runnable {
                     ? new Explore(field, coordinates)
                     : new ToggleMarkedCell(field, coordinates);
 
-            invoker.setCommand(command);
-            invoker.execute();
-            boolean result = invoker.isSuccess();
+            boolean result = command.execute();
             if (result) {
                 break;
             }
