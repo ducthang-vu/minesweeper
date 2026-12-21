@@ -165,14 +165,14 @@ public class Field implements IField {
      * @param   coordinates - the coordinates (ICoordinates) of the cell to be explored
      * @param   first       - whether the cell to be explored was chosen by player, and not explored automatically.
      * @return  boolean - the result of first exploration: true if action is performed, false if the action is not
-     *          allowed, because cell already explored.
+     *          allowed, because cell already explored or marked.
      */
     private boolean exploreWithSurrounding(ICoordinates coordinates, boolean first) {
         List<Integer> toUpdate = Coordinates.getSurrounding(coordinates);
         ICell currentCell = getCell(coordinates);
         boolean isSafe = currentCell.getValue() == CellValue.SAFE;
         boolean result = false;
-        if (first || (!currentCell.isMine() && !currentCell.isExplored()) && !currentCell.isMarked()) {
+        if (!currentCell.isMarked() && (first || (!currentCell.isMine() && !currentCell.isExplored()))) {
             result = currentCell.explore();
             if (isSafe) {
                 toUpdate.forEach(lineal -> exploreWithSurrounding(new Coordinates(lineal), false));

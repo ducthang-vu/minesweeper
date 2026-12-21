@@ -9,8 +9,10 @@ public interface IField {
     /**
      * Explore a cell of the field.
      *
+     * Action not allowed on a marked cell: it must be unmarked first.
      * @param   coordinates - the coordinates of cell to explore.
-     * @return  boolean - true if selected cell is explored, false if action was not valid (already explored).
+     * @return  boolean - true if selected cell is explored, false if action was not valid (already explored or
+     *          marked).
      */
     boolean explore(ICoordinates coordinates);
 
