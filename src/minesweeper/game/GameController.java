@@ -52,7 +52,7 @@ public class GameController implements Runnable {
             }
             System.out.println(type.equals("free")
                     ? "This cell cannot be explored (already explored or marked)!"
-                    : "There is a number here!");
+                    : "This cell is already explored!");
         }
     }
 
