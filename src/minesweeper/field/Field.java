@@ -4,6 +4,7 @@ import minesweeper.cell.*;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.Objects;
 import java.util.Random;
 
 
@@ -12,9 +13,9 @@ import java.util.Random;
  */
 public class Field implements IField {
     /**
-     * Dimension of the field (square shape).
+     * Dimension of the field (square shape), that of the coordinate system.
      */
-    private static final int side = 9;
+    private static final int side = Coordinates.SIDE;
 
     /**
      * The cells of the field, to be accessed by lineal value of corresponding coordinates.
@@ -32,6 +33,11 @@ public class Field implements IField {
     private final int numberOfMines;
 
     /**
+     * Source of randomness used to place the mines.
+     */
+    private final Random random;
+
+    /**
      * Flag value: true if the player has not yet interacted with the field.
      */
     private boolean pristine = true;
@@ -44,18 +50,33 @@ public class Field implements IField {
     }
 
     /**
-     * Sole constructor.
+     * Create a field whose mines are placed using a new, unseeded {@link Random}.
      *
      * @param   numberOfMines - number of mines for the field
      * @throws  IllegalArgumentException if numberOfMines is not between 1 and the number of cells minus one (the
      *          first explored cell is always kept without mines).
      */
     public Field(int numberOfMines) {
+        this(numberOfMines, new Random());
+    }
+
+    /**
+     * Create a field whose mines are placed using the given {@link Random}. Two fields built with the same number of
+     * mines, equally seeded Randoms and the same first exploration have the same mines.
+     *
+     * @param   numberOfMines - number of mines for the field
+     * @param   random        - source of randomness used to place the mines
+     * @throws  IllegalArgumentException if numberOfMines is not between 1 and the number of cells minus one (the
+     *          first explored cell is always kept without mines).
+     * @throws  NullPointerException if random is null.
+     */
+    public Field(int numberOfMines, Random random) {
         int maxMines = side * side - 1;
         if (numberOfMines < 1 || numberOfMines > maxMines) {
             throw new IllegalArgumentException("The number of mines must be between 1 and " + maxMines);
         }
         this.numberOfMines = numberOfMines;
+        this.random = Objects.requireNonNull(random, "random");
     }
 
     /**
@@ -68,8 +89,7 @@ public class Field implements IField {
     private void updateCellNumber(int number) {
         ICell cell = cells[number];
         if (!cell.isMine()) {
-            CellValue newValue = cell.getValue().getNext();
-            cell.setValue(newValue);
+            cell.incrementCount();
         }
     }
 
@@ -86,7 +106,7 @@ public class Field implements IField {
             throw new IllegalStateException("Cannot place mines when field is no longer pristine");
         }
 
-        indexOfMines = new Random()
+        indexOfMines = random
                 .ints(0, side * side)
                 .filter(x -> safeCoordinates.getLineal() != x)
                 .distinct()
@@ -99,7 +119,7 @@ public class Field implements IField {
             for (Integer i : toUpdate) {
                 updateCellNumber(i);
             }
-            cells[index].setValue(CellValue.MINE);
+            cells[index].setMine();
         }
     }
 
@@ -107,12 +127,20 @@ public class Field implements IField {
     public String toString() {
         String newLine = System.getProperty("line.separator");
 
+        StringBuilder columnNumbers = new StringBuilder();
+        for (int j = 0; j < side; j++) {
+            columnNumbers.append(j + 1);
+        }
+        String border = "-|" + "-".repeat(side) + "|";
+
         StringBuilder stringBuilder = new StringBuilder();
 
         // header
-        stringBuilder.append(" |123456789|")
+        stringBuilder.append(" |")
+                .append(columnNumbers)
+                .append("|")
                 .append(newLine)
-                .append("-|---------|")
+                .append(border)
                 .append(newLine);
 
         // body
@@ -128,7 +156,7 @@ public class Field implements IField {
         }
 
         // footer
-        stringBuilder.append("-|---------|");
+        stringBuilder.append(border);
 
         return stringBuilder.toString();
     }
@@ -140,12 +168,7 @@ public class Field implements IField {
      */
     @Override
     public boolean toggleMarkedCell(ICoordinates coordinates) {
-        for (ICell cell : cells) {
-            if (cell.getCoordinates().equals(coordinates)) {
-                return cell.mark();
-            }
-        }
-        throw new IllegalArgumentException("Coordinates not found: " + coordinates);
+        return getCell(coordinates).mark();
     }
 
     /**
@@ -217,13 +240,13 @@ public class Field implements IField {
         }
 
         // If at least one discovered field is MINE, player lost
-        boolean oneIsMine = Arrays.stream(cells).anyMatch(cell -> cell.getFaceValue() == CellFaceValue.MINE);
+        boolean oneIsMine = Arrays.stream(cells).anyMatch(cell -> cell.isExplored() && cell.isMine());
         if (oneIsMine) {
             return FieldStatus.LOSS;
         }
 
         // If all and only the real mine are marked by the player, he won
-        int markedTotal = Arrays.stream(cells).mapToInt(a -> a.getFaceValue() == CellFaceValue.MARKED ? 1 : 0).sum();
+        long markedTotal = Arrays.stream(cells).filter(ICell::isMarked).count();
         boolean allMinesMarked = Arrays.stream(indexOfMines).allMatch(x -> cells[x].isMarked());
         if (markedTotal == numberOfMines && allMinesMarked) {
             return FieldStatus.WIN;

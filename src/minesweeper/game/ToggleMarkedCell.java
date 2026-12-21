@@ -11,7 +11,6 @@ import minesweeper.field.IField;
 public class ToggleMarkedCell implements Command {
     private final IField field;
     private final ICoordinates coordinates;
-    private boolean success;
 
     /**
      * Sole constructor.
@@ -28,15 +27,7 @@ public class ToggleMarkedCell implements Command {
      * {@inheritDoc}
      */
     @Override
-    public void execute() {
-        success = field.toggleMarkedCell(coordinates);
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public boolean isSuccess() {
-        return success;
+    public boolean execute() {
+        return field.toggleMarkedCell(coordinates);
     }
 }

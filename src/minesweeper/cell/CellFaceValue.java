@@ -18,20 +18,19 @@ public enum CellFaceValue {
     MINE("X");
 
     /**
-     * Get, if allowed, a CellFaceValue given the corresponding CellValue object.
+     * Get a CellFaceValue given the corresponding CellValue object.
+     *
+     * A SAFE value corresponds to BLANK; every other CellValue has a CellFaceValue of the same name.
      *
      * @param   value - the CellValue for which find the corresponding CellFaceValue
      * @return  the corresponding CellFaceValue
      */
     public static CellFaceValue fromValue(CellValue value) {
-        String stringValue = value.toString();
-        for (CellFaceValue val : CellFaceValue.values()) {
-            if (val.toString().equals(stringValue)) {
-                return val;
-            }
+        if (value == CellValue.SAFE) {
+            return CellFaceValue.BLANK;
         }
 
-        throw new IllegalArgumentException(String.format("Value '%s' not allowed", stringValue));
+        return CellFaceValue.valueOf(value.name());
     }
 
     private final String stringValue;

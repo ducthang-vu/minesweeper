@@ -32,6 +32,7 @@ public interface ICell {
      * the player losing.
      * <p>
      * Action is not allowed if the cell is already been explored. See also {@link #isExplored isExplored} method.
+     * Exploring a marked cell removes its mark: an explored cell is never marked.
      *
      * @return  boolean - true if action is performed, false if the action is not allowed.
      */
@@ -67,10 +68,17 @@ public interface ICell {
     boolean mark();
 
     /**
-     * Set cell CellValue.
+     * Adds one adjacent mine to the cell's count (SAFE becomes ONE, ONE becomes TWO, and so on up to EIGHT).
      *
-     * @param value - the value
+     * @throws  IllegalStateException if the cell is a mine, or its count is already EIGHT.
      */
-    void setValue(CellValue value);
+    void incrementCount();
+
+    /**
+     * Turns the cell into a mine.
+     *
+     * @throws  IllegalStateException if the cell is already a mine.
+     */
+    void setMine();
 
 }

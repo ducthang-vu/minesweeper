@@ -30,7 +30,6 @@ public interface IField {
      * Action not allowed on an explored cell.
      * @param   coordinates - cell coordinates
      * @return  boolean - true if action performed, false is action was not allowed.
-     * @throws  IllegalArgumentException if coordinates are not valid
      */
     boolean toggleMarkedCell(ICoordinates coordinates);
 

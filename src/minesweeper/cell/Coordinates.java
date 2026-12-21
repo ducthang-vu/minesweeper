@@ -20,13 +20,13 @@ public class Coordinates implements ICoordinates {
      * @return  list of adjacent coordinates lineal values
      */
     public static List<Integer> getSurrounding(int lineal) {
-        int row = lineal / side;
-        int column = lineal % side;
+        int row = lineal / SIDE;
+        int column = lineal % SIDE;
         List<Integer> result = new ArrayList<>();
-        for (int i = Math.max(0, row - 1); i < Math.min(row + 2, side); i++) {
-            for (int j = Math.max(0, column - 1); j < Math.min(column + 2, side); j++) {
+        for (int i = Math.max(0, row - 1); i < Math.min(row + 2, SIDE); i++) {
+            for (int j = Math.max(0, column - 1); j < Math.min(column + 2, SIDE); j++) {
                 if (i != row || j != column) {
-                    result.add(i * side + j);
+                    result.add(i * SIDE + j);
                 }
             }
         }
@@ -42,9 +42,9 @@ public class Coordinates implements ICoordinates {
     }
 
     /**
-     * The coordinate system of a square of side length.
+     * Side length of the square coordinate system: the size of the game board, used also by the field.
      */
-    private static final int side = 9;
+    public static final int SIDE = 9;
 
     /**
      * Origin is 0, 0; but may be referenced outside the class with other coordinates.
@@ -69,9 +69,9 @@ public class Coordinates implements ICoordinates {
         String[] coordinates = strCoordinates.trim().split("\\s+");
         y = Integer.parseInt(coordinates[0]) - offset;
         x = Integer.parseInt(coordinates[1]) - offset;
-        if (y < 0 || y >= side || x < 0 || x >= side) {
+        if (y < 0 || y >= SIDE || x < 0 || x >= SIDE) {
             throw new IllegalArgumentException(
-                    "Coordinates must be between " + offset + " and " + (side - 1 + offset) + ".");
+                    "Coordinates must be between " + offset + " and " + (SIDE - 1 + offset) + ".");
         }
     }
 
@@ -83,8 +83,8 @@ public class Coordinates implements ICoordinates {
      * @param   linealValue - a integer.
      */
     public Coordinates(int linealValue) {
-        y = linealValue / side;
-        x = linealValue % side;
+        y = linealValue / SIDE;
+        x = linealValue % SIDE;
     }
 
     /**
@@ -92,7 +92,7 @@ public class Coordinates implements ICoordinates {
      */
     @Override
     public int getLineal() {
-        return y * side + x;
+        return y * SIDE + x;
     }
 
     @Override
@@ -106,6 +106,17 @@ public class Coordinates implements ICoordinates {
     @Override
     public int hashCode() {
         return Objects.hash(x, y);
+    }
+
+    /**
+     * Return the coordinates as the player types them: row then column, separated by a space, with the offset of 1.
+     * For example (x = 2, y = 7) shall be converted as "8 3".
+     *
+     * @return  String - the row and column values, 1-based.
+     */
+    @Override
+    public String toString() {
+        return (y + offset) + " " + (x + offset);
     }
 
 }

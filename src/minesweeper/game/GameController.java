@@ -10,9 +10,8 @@ import java.util.Scanner;
 
 public class GameController implements Runnable {
 
-    IField field;
-    IInvoker invoker = new CommandInvoker();
-    Scanner scanner = new Scanner(System.in);
+    private IField field;
+    private final Scanner scanner = new Scanner(System.in);
 
     private void makePlayerMove() {
         while (true) {
@@ -44,9 +43,7 @@ public class GameController implements Runnable {
                     ? new Explore(field, coordinates)
                     : new ToggleMarkedCell(field, coordinates);
 
-            invoker.setCommand(command);
-            invoker.execute();
-            boolean result = invoker.isSuccess();
+            boolean result = command.execute();
             if (result) {
                 break;
             }
@@ -89,7 +86,7 @@ public class GameController implements Runnable {
             System.out.println(field);
         }
 
-        if (field.getFieldStatus() == FieldStatus.LOSS) {
+        if (gameStatus == FieldStatus.LOSS) {
             System.out.println("You stepped on a mine and failed!");
         } else {
             System.out.println("Congratulations! You found all the mines!");
