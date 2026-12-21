@@ -5,13 +5,6 @@ package minesweeper.cell;
  */
 public interface ICell {
     /**
-     * Get cell coordinates.
-     *
-     * @return  cell's coordinates (ICoordinates)
-     */
-    ICoordinates getCoordinates();
-
-    /**
      * Get cell face value (CellFaceValue)
      *
      * @return  cell face value (CellFaceValue)

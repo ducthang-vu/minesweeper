@@ -44,8 +44,7 @@ public class Field implements IField {
 
     {
         for (int i = 0; i < side * side; i++) {
-            ICoordinates coordinates = new Coordinates(i);
-            cells[i] = new Cell(coordinates);
+            cells[i] = new Cell();
         }
     }
 

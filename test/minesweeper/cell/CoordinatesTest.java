@@ -20,7 +20,7 @@ class CoordinatesTest {
 
     @Test
     void acceptsAnyWhitespaceAroundAndBetweenValues() {
-        assertEquals(new Coordinates("2 9"), new Coordinates("  2   9 "));
+        assertEquals(new Coordinates("2 9").getLineal(), new Coordinates("  2   9 ").getLineal());
     }
 
     @ParameterizedTest

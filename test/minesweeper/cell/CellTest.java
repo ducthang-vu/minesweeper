@@ -11,7 +11,7 @@ class CellTest {
 
     @BeforeEach
     void setUp() {
-        cell = new Cell(new Coordinates(0));
+        cell = new Cell();
     }
 
     @Test
@@ -102,7 +102,7 @@ class CellTest {
         cell.reveal();
         assertEquals(CellFaceValue.BLANK, cell.getFaceValue());
 
-        Cell number = new Cell(new Coordinates(1));
+        Cell number = new Cell();
         number.incrementCount();
         number.explore();
         number.reveal();

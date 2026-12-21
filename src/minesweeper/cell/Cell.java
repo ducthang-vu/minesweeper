@@ -8,15 +8,11 @@ public class Cell implements ICell {
     private boolean marked = false;
     private boolean revealed = false;
     private CellValue value;
-    private final ICoordinates coordinates;
 
     /**
-     * Sole constructor
-     *
-     * @param coordinates - the coordinates of the cell
+     * Sole constructor: the cell has no mine and no adjacent mines, and is neither explored nor marked.
      */
-    public Cell(ICoordinates coordinates) {
-        this.coordinates = coordinates;
+    public Cell() {
         this.value = CellValue.SAFE;
     }
 
@@ -26,14 +22,6 @@ public class Cell implements ICell {
     @Override
     public CellValue getValue() {
         return value;
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public ICoordinates getCoordinates() {
-        return coordinates;
     }
 
     /**
