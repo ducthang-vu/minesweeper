@@ -36,10 +36,10 @@ Each move is a row, a column and a command, separated by spaces:
 - `3 5 mine` marks the cell as a mine, or removes the mark.
 
 Symbols: `.` unexplored, `/` explored with no mines around it, `1`–`8` explored with that many mines around it, `*`
-marked, `X` mine.
+marked, `X` mine, `#` a mark on a cell without a mine (shown when you lose).
 
 You win when you have explored every cell without a mine, or when you have marked exactly the mines. You lose when
-you explore a mine; the field then shows every mine.
+you explore a mine; the field then shows every mine, and every wrong mark as `#`.
 
 ## Code
 

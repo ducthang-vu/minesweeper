@@ -15,6 +15,7 @@ public enum CellFaceValue {
     EIGHT("8"),
     EXPLORED("/"),
     MARKED("*"),
+    WRONG_MARK("#"),
     MINE("X");
 
     /**
@@ -53,6 +54,7 @@ public enum CellFaceValue {
         return this != CellFaceValue.BLANK
                 && this != CellFaceValue.EXPLORED
                 && this != CellFaceValue.MARKED
+                && this != CellFaceValue.WRONG_MARK
                 && this != CellFaceValue.MINE;
     }
 

@@ -3,7 +3,6 @@ package minesweeper.cell;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
 
 /**
  * A class implementing the ICoordinates interface in a 2D space of 9 * 9, with offset of 1 (origin is 1, 1 instead of
@@ -96,19 +95,6 @@ public class Coordinates implements ICoordinates {
     @Override
     public int getLineal() {
         return y * SIDE + x;
-    }
-
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        Coordinates that = (Coordinates) o;
-        return x == that.x && y == that.y;
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(x, y);
     }
 
     /**

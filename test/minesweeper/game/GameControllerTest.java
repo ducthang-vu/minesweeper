@@ -54,7 +54,7 @@ class GameControllerTest {
         String output = play("80", "5 5 free");
 
         assertTrue(output.contains("5|....8....|"));
-        assertTrue(output.endsWith("Congratulations! You found all the mines!" + System.lineSeparator()));
+        assertTrue(output.endsWith("Congratulations! You cleared the field!" + System.lineSeparator()));
     }
 
     @Test

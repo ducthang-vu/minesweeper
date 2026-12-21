@@ -286,12 +286,21 @@ class FieldTest {
     }
 
     @Test
-    void steppingOnAMineLosesAndRevealsEveryMine() {
+    void steppingOnAMineLosesAndRevealsEveryMineAndWrongMark() {
         Set<Integer> mines = mines(10, 8, CENTRE);
         Field field = field(10, 8);
         field.explore(CENTRE);
         int[] sorted = mines.stream().mapToInt(Integer::intValue).toArray();
         field.toggleMarkedCell(new Coordinates(sorted[0]));
+        String beforeLoss = cells(field);
+        int wrongMark = -1;
+        for (int i = 0; i < CELLS && wrongMark < 0; i++) {
+            if (beforeLoss.charAt(i) == '.' && !mines.contains(i)) {
+                wrongMark = i;
+            }
+        }
+        assertTrue(wrongMark >= 0);
+        field.toggleMarkedCell(new Coordinates(wrongMark));
 
         assertTrue(field.explore(new Coordinates(sorted[1])));
         assertEquals(FieldStatus.LOSS, field.getFieldStatus());
@@ -300,6 +309,7 @@ class FieldTest {
         String board = cells(field);
         for (int i = 0; i < CELLS; i++) {
             assertEquals(mines.contains(i), board.charAt(i) == 'X', "cell " + i);
+            assertEquals(i == wrongMark, board.charAt(i) == '#', "cell " + i);
         }
         assertEquals(FieldStatus.LOSS, field.getFieldStatus());
     }
