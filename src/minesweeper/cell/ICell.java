@@ -60,7 +60,7 @@ public interface ICell {
     /**
      * Marks/unmarks the cell as potential mine.
      * <p>
-     * Cannot mark an explored cell with numeric FaceValue.
+     * Cannot mark an explored cell.
      *
      * @return  boolean - if action is allowed and done, otherwise false
      */

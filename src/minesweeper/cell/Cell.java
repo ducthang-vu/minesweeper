@@ -72,7 +72,7 @@ public class Cell implements ICell {
      */
     @Override
     public boolean mark() {
-        if (getFaceValue().isNumber()) {
+        if (explored) {
             return false;
         }
 
