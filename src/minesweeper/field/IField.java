@@ -31,4 +31,9 @@ public interface IField {
      * @throws  IllegalArgumentException if coordinates are not valid
      */
     boolean toggleMarkedCell(ICoordinates coordinates);
+
+    /**
+     * Reveal all the mines of the field, so that each of them shows as a mine. Used when the game is lost.
+     */
+    void revealMines();
 }
