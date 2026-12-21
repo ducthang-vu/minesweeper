@@ -4,6 +4,7 @@ import minesweeper.cell.*;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.Objects;
 import java.util.Random;
 
 
@@ -32,6 +33,11 @@ public class Field implements IField {
     private final int numberOfMines;
 
     /**
+     * Source of randomness used to place the mines.
+     */
+    private final Random random;
+
+    /**
      * Flag value: true if the player has not yet interacted with the field.
      */
     private boolean pristine = true;
@@ -44,18 +50,33 @@ public class Field implements IField {
     }
 
     /**
-     * Sole constructor.
+     * Create a field whose mines are placed using a new, unseeded {@link Random}.
      *
      * @param   numberOfMines - number of mines for the field
      * @throws  IllegalArgumentException if numberOfMines is not between 1 and the number of cells minus one (the
      *          first explored cell is always kept without mines).
      */
     public Field(int numberOfMines) {
+        this(numberOfMines, new Random());
+    }
+
+    /**
+     * Create a field whose mines are placed using the given {@link Random}. Two fields built with the same number of
+     * mines, equally seeded Randoms and the same first exploration have the same mines.
+     *
+     * @param   numberOfMines - number of mines for the field
+     * @param   random        - source of randomness used to place the mines
+     * @throws  IllegalArgumentException if numberOfMines is not between 1 and the number of cells minus one (the
+     *          first explored cell is always kept without mines).
+     * @throws  NullPointerException if random is null.
+     */
+    public Field(int numberOfMines, Random random) {
         int maxMines = side * side - 1;
         if (numberOfMines < 1 || numberOfMines > maxMines) {
             throw new IllegalArgumentException("The number of mines must be between 1 and " + maxMines);
         }
         this.numberOfMines = numberOfMines;
+        this.random = Objects.requireNonNull(random, "random");
     }
 
     /**
@@ -86,7 +107,7 @@ public class Field implements IField {
             throw new IllegalStateException("Cannot place mines when field is no longer pristine");
         }
 
-        indexOfMines = new Random()
+        indexOfMines = random
                 .ints(0, side * side)
                 .filter(x -> safeCoordinates.getLineal() != x)
                 .distinct()
