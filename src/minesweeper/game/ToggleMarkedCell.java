@@ -6,7 +6,7 @@ import minesweeper.field.IField;
 /**
  * Command marking or unmarking a cell of a given game field.
  *
- * @see {@link minesweeper.field.Field}
+ * @see minesweeper.field.Field
  */
 public class ToggleMarkedCell implements Command {
     private final IField field;
