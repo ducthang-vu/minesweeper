@@ -140,12 +140,7 @@ public class Field implements IField {
      */
     @Override
     public boolean toggleMarkedCell(ICoordinates coordinates) {
-        for (ICell cell : cells) {
-            if (cell.getCoordinates().equals(coordinates)) {
-                return cell.mark();
-            }
-        }
-        throw new IllegalArgumentException("Coordinates not found: " + coordinates);
+        return getCell(coordinates).mark();
     }
 
     /**
