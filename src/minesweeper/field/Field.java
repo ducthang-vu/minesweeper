@@ -155,7 +155,8 @@ public class Field implements IField {
     }
 
     /**
-     * Explore given cell. If no adjacent cell is a mine, calls itself with each of these cell.
+     * Explore given cell. If the cell is safe (it is not a mine and no adjacent cell is a mine), calls itself with
+     * each of the adjacent cells.
      *
      * @param   coordinates - the coordinates (ICoordinates) of the cell to be explored
      * @param   first       - whether the cell to be explored was chosen by player, and not explored automatically.
@@ -164,19 +165,19 @@ public class Field implements IField {
      */
     private boolean exploreWithSurrounding(ICoordinates coordinates, boolean first) {
         List<Integer> toUpdate = Coordinates.getSurrounding(coordinates);
-        boolean noneIsMine = toUpdate.stream().allMatch(lineal -> cells[lineal].getValue() != CellValue.MINE);
         ICell currentCell = getCell(coordinates);
+        boolean isSafe = currentCell.getValue() == CellValue.SAFE;
         boolean result = false;
         if (first || (!currentCell.isMine() && !currentCell.isExplored()) && !currentCell.isMarked()) {
             result = currentCell.explore();
-            if (noneIsMine) {
+            if (isSafe) {
                 toUpdate.forEach(lineal -> exploreWithSurrounding(new Coordinates(lineal), false));
             }
         }
         if (!first && currentCell.isMarked() && !currentCell.isMine()) {
             currentCell.mark();
             currentCell.explore();
-            if (noneIsMine) {
+            if (isSafe) {
                 toUpdate.forEach(lineal -> exploreWithSurrounding(new Coordinates(lineal), false));
             }
         }
