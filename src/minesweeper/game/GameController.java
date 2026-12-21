@@ -10,9 +10,9 @@ import java.util.Scanner;
 
 public class GameController implements Runnable {
 
-    IField field;
+    private IField field;
     IInvoker invoker = new CommandInvoker();
-    Scanner scanner = new Scanner(System.in);
+    private final Scanner scanner = new Scanner(System.in);
 
     private void makePlayerMove() {
         while (true) {
@@ -89,7 +89,7 @@ public class GameController implements Runnable {
             System.out.println(field);
         }
 
-        if (field.getFieldStatus() == FieldStatus.LOSS) {
+        if (gameStatus == FieldStatus.LOSS) {
             System.out.println("You stepped on a mine and failed!");
         } else {
             System.out.println("Congratulations! You found all the mines!");
