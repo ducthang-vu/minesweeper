@@ -47,8 +47,14 @@ public class Field implements IField {
      * Sole constructor.
      *
      * @param   numberOfMines - number of mines for the field
+     * @throws  IllegalArgumentException if numberOfMines is not between 1 and the number of cells minus one (the
+     *          first explored cell is always kept without mines).
      */
     public Field(int numberOfMines) {
+        int maxMines = side * side - 1;
+        if (numberOfMines < 1 || numberOfMines > maxMines) {
+            throw new IllegalArgumentException("The number of mines must be between 1 and " + maxMines);
+        }
         this.numberOfMines = numberOfMines;
     }
 

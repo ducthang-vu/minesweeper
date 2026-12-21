@@ -44,11 +44,17 @@ public class GameController implements Runnable {
      */
     @Override
     public void run() {
-        System.out.println("How many mines do you want on the field?");
-        int numberOfMines = scanner.nextInt();
-        scanner.nextLine();
+        while (field == null) {
+            System.out.println("How many mines do you want on the field?");
+            int numberOfMines = scanner.nextInt();
+            scanner.nextLine();
 
-        field = new Field(numberOfMines);
+            try {
+                field = new Field(numberOfMines);
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        }
         System.out.println(field);
 
         FieldStatus gameStatus = FieldStatus.PENDING;
