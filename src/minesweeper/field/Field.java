@@ -196,6 +196,9 @@ public class Field implements IField {
      */
     @Override
     public boolean explore(ICoordinates coordinates) {
+        if (getCell(coordinates).isMarked()) {
+            return false;
+        }
         if (pristine) {
             placeMines(coordinates);
         }
