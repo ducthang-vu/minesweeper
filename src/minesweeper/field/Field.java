@@ -129,13 +129,11 @@ public class Field implements IField {
 
     /**
      * {@inheritDoc}
+     *
+     * Marking does not place mines: they are placed on the first exploration only.
      */
     @Override
     public boolean toggleMarkedCell(ICoordinates coordinates) {
-        if (pristine) {
-            placeMines(coordinates);
-        }
-        pristine = false;
         for (ICell cell : cells) {
             if (cell.getCoordinates().equals(coordinates)) {
                 return cell.mark();
@@ -203,6 +201,11 @@ public class Field implements IField {
      */
     @Override
     public FieldStatus getFieldStatus() {
+        // Mines are placed on the first exploration: until then the game continue
+        if (pristine) {
+            return FieldStatus.PENDING;
+        }
+
         // If all and only the real mine are marked by the player, he won
         int markedTotal = Arrays.stream(cells).mapToInt(a -> a.getFaceValue() == CellFaceValue.MARKED ? 1 : 0).sum();
         boolean allMinesMarked = Arrays.stream(indexOfMines).allMatch(x -> cells[x].isMarked());
