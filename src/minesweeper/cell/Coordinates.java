@@ -35,6 +35,9 @@ public class Coordinates implements ICoordinates {
 
     /**
      * Overloading of {@link #getSurrounding(int)}, accepting a ICoordinates object instead of its lineal value.
+     *
+     * @param   coordinates - the given coordinates
+     * @return  list of adjacent coordinates lineal values
      */
     public static List<Integer> getSurrounding(ICoordinates coordinates) {
         int lineal = coordinates.getLineal();

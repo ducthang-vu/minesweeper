@@ -18,7 +18,7 @@ public interface IField {
 
     /**
      * Get the field status, representing the game status.
-     * @see {@link FieldStatus}
+     * @see FieldStatus
      *
      * @return - FieldStatus
      */
