@@ -18,7 +18,13 @@ public class GameController implements Runnable {
         while (true) {
             System.out.println("Set/unset mines marks or claim a cell as free: ");
             String commandString = scanner.nextLine();
-            ICoordinates coordinates = new Coordinates(commandString);
+            ICoordinates coordinates;
+            try {
+                coordinates = new Coordinates(commandString);
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+                continue;
+            }
 
             String[] commandStrings = commandString.split(" ");
             String type = commandStrings[commandStrings.length - 1];
