@@ -45,19 +45,7 @@ public enum CellValue {
             throw new IllegalArgumentException(String.format("Value '%s' not allowed", stringValue));
         }
 
-        if (this == CellValue.SAFE) {
-            return CellValue.ONE;
-        }
-
-        int nextValue = Integer.parseInt(toString()) + 1;
-        String nextValueString = String.valueOf(nextValue);
-        for (CellValue value : CellValue.values()) {
-           if (value.stringValue.equals(nextValueString)) {
-               return value;
-           }
-        }
-
-        throw new RuntimeException("getNext method unable to return a valid CellValue");
+        return CellValue.values()[ordinal() + 1];
     }
 
     /**
