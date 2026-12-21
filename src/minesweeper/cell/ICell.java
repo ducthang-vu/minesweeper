@@ -32,6 +32,7 @@ public interface ICell {
      * the player losing.
      * <p>
      * Action is not allowed if the cell is already been explored. See also {@link #isExplored isExplored} method.
+     * Exploring a marked cell removes its mark: an explored cell is never marked.
      *
      * @return  boolean - true if action is performed, false if the action is not allowed.
      */
