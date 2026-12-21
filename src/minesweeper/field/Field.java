@@ -217,13 +217,13 @@ public class Field implements IField {
         }
 
         // If at least one discovered field is MINE, player lost
-        boolean oneIsMine = Arrays.stream(cells).anyMatch(cell -> cell.getFaceValue() == CellFaceValue.MINE);
+        boolean oneIsMine = Arrays.stream(cells).anyMatch(cell -> cell.isExplored() && cell.isMine());
         if (oneIsMine) {
             return FieldStatus.LOSS;
         }
 
         // If all and only the real mine are marked by the player, he won
-        int markedTotal = Arrays.stream(cells).mapToInt(a -> a.getFaceValue() == CellFaceValue.MARKED ? 1 : 0).sum();
+        long markedTotal = Arrays.stream(cells).filter(ICell::isMarked).count();
         boolean allMinesMarked = Arrays.stream(indexOfMines).allMatch(x -> cells[x].isMarked());
         if (markedTotal == numberOfMines && allMinesMarked) {
             return FieldStatus.WIN;

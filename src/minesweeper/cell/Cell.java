@@ -64,7 +64,7 @@ public class Cell implements ICell {
      */
     @Override
     public boolean isMarked() {
-        return getFaceValue() == CellFaceValue.MARKED;
+        return marked;
     }
 
     /**
@@ -90,6 +90,7 @@ public class Cell implements ICell {
         }
 
         explored = true;
+        marked = false;
         return true;
     }
 
