@@ -12,7 +12,6 @@ import minesweeper.field.IField;
 public class Explore implements Command {
     private final IField field;
     private final ICoordinates coordinates;
-    private boolean success;
 
     /**
      * Sole constructor.
@@ -29,15 +28,7 @@ public class Explore implements Command {
      * {@inheritDoc}
      */
     @Override
-    public void execute() {
-        success = field.explore(coordinates);
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public boolean isSuccess() {
-        return success;
+    public boolean execute() {
+        return field.explore(coordinates);
     }
 }
