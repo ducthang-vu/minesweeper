@@ -25,7 +25,7 @@ public interface IField {
     /**
      * Mark an unmarked cell, or unmark a marked one.
      *
-     * Action not allowed on cell with numeric face value.
+     * Action not allowed on an explored cell.
      * @param   coordinates - cell coordinates
      * @return  boolean - true if action performed, false is action was not allowed.
      * @throws  IllegalArgumentException if coordinates are not valid
