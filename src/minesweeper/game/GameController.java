@@ -54,8 +54,11 @@ public class GameController implements Runnable {
         FieldStatus gameStatus = FieldStatus.PENDING;
         while (gameStatus == FieldStatus.PENDING) {
             makePlayerMove();
-            System.out.println(field);
             gameStatus = field.getFieldStatus();
+            if (gameStatus == FieldStatus.LOSS) {
+                field.revealMines();
+            }
+            System.out.println(field);
         }
 
         if (field.getFieldStatus() == FieldStatus.LOSS) {
