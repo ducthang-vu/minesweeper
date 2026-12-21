@@ -13,9 +13,9 @@ import java.util.Random;
  */
 public class Field implements IField {
     /**
-     * Dimension of the field (square shape).
+     * Dimension of the field (square shape), that of the coordinate system.
      */
-    private static final int side = 9;
+    private static final int side = Coordinates.SIDE;
 
     /**
      * The cells of the field, to be accessed by lineal value of corresponding coordinates.
@@ -128,12 +128,20 @@ public class Field implements IField {
     public String toString() {
         String newLine = System.getProperty("line.separator");
 
+        StringBuilder columnNumbers = new StringBuilder();
+        for (int j = 0; j < side; j++) {
+            columnNumbers.append(j + 1);
+        }
+        String border = "-|" + "-".repeat(side) + "|";
+
         StringBuilder stringBuilder = new StringBuilder();
 
         // header
-        stringBuilder.append(" |123456789|")
+        stringBuilder.append(" |")
+                .append(columnNumbers)
+                .append("|")
                 .append(newLine)
-                .append("-|---------|")
+                .append(border)
                 .append(newLine);
 
         // body
@@ -149,7 +157,7 @@ public class Field implements IField {
         }
 
         // footer
-        stringBuilder.append("-|---------|");
+        stringBuilder.append(border);
 
         return stringBuilder.toString();
     }
