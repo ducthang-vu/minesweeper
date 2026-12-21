@@ -108,4 +108,15 @@ public class Coordinates implements ICoordinates {
         return Objects.hash(x, y);
     }
 
+    /**
+     * Return the coordinates as the player types them: row then column, separated by a space, with the offset of 1.
+     * For example (x = 2, y = 7) shall be converted as "8 3".
+     *
+     * @return  String - the row and column values, 1-based.
+     */
+    @Override
+    public String toString() {
+        return (y + offset) + " " + (x + offset);
+    }
+
 }
