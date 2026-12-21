@@ -65,7 +65,7 @@ public class Coordinates implements ICoordinates {
      * @param   strCoordinates - the string representing coordinates y and x value.
      */
     public Coordinates(String strCoordinates) {
-        String[] coordinates = strCoordinates.split(" ");
+        String[] coordinates = strCoordinates.trim().split("\\s+");
         y = Integer.parseInt(coordinates[0]) - offset;
         x = Integer.parseInt(coordinates[1]) - offset;
     }
